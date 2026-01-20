@@ -1,0 +1,238 @@
+// Full language options with codes
+const languageOptions = [
+  { code: "en", name: "English" },
+  { code: "hi", name: "Hindi" },
+  { code: "es", name: "Spanish" },
+  { code: "fr", name: "French" },
+  { code: "de", name: "German" },
+  { code: "ja", name: "Japanese" },
+  { code: "ar", name: "Arabic" },
+  { code: "ta", name: "Tamil" },
+  { code: "mr", name: "Marathi" },
+];
+
+// Translation dictionary
+const translations = {
+  en: {
+    heroTitle: "Plan your adventures effortlessly with Yatra AI!",
+    heroSubtitle:
+      "The entire journey—from start to end—is crafted by our agentic AI.",
+    heroHighlight:
+      "Just pick a dream destination, set your dates, budget, and passions, and let us handle the rest!",
+    marketTag:
+      "Experience travel planning reimagined, from hotels, all the way to climate - we've got everything covered!",
+    formTitle: "Craft Your Dream Trip",
+    destination: "Destination",
+    days: "Number of Days",
+    from: "From",
+    to: "To",
+    budget: "Budget (type amount in destination currency)",
+    interests: "Interests",
+    interestsPlaceholder: "e.g. Adventure, Street food, Culture",
+    submit: "Plan!",
+  },
+  hi: {
+    heroTitle: "Yatra AI के साथ अपनी यात्राएँ आसानी से प्लान करें!",
+    heroSubtitle: "पूरी यात्रा—शुरुआत से अंत तक—हमारा एजेंटिक AI तैयार करता है।",
+    heroHighlight:
+      "बस गंतव्य चुनें, तारीखें, बजट और रुचियाँ दर्ज करें, बाकी हम करेंगे!",
+    marketTag:
+      "यात्रा योजना का नया अनुभव, होटलों से लेकर मौसम तक सब कुछ शामिल!",
+    formTitle: "अपनी सपनों की यात्रा बनाएँ",
+    destination: "गंतव्य",
+    days: "दिनों की संख्या",
+    from: "से",
+    to: "तक",
+    budget: "बजट (गंतव्य मुद्रा में राशि दर्ज करें)",
+    interests: "रुचियाँ",
+    interestsPlaceholder: "जैसे रोमांच, स्ट्रीट फूड, संस्कृति",
+    submit: "योजना बनाएँ!",
+  },
+  es: {
+    heroTitle: "¡Planifica tus aventuras fácilmente con Yatra AI!",
+    heroSubtitle:
+      "Todo el viaje—de principio a fin—es creado por nuestra IA agente.",
+    heroHighlight:
+      "Solo elige un destino soñado, establece tus fechas, presupuesto y pasiones, ¡y nosotros nos encargamos del resto!",
+    marketTag:
+      "Vive la planificación de viajes reinventada: desde hoteles hasta el clima, ¡tenemos todo cubierto!",
+    formTitle: "Diseña tu Viaje Soñado",
+    destination: "Destino",
+    days: "Número de Días",
+    from: "Desde",
+    to: "Hasta",
+    budget: "Presupuesto (en moneda del destino)",
+    interests: "Intereses",
+    interestsPlaceholder: "p. ej. Aventura, Comida callejera, Cultura",
+    submit: "¡Planear!",
+  },
+  fr: {
+    heroTitle: "Planifiez vos aventures facilement avec Yatra AI !",
+    heroSubtitle:
+      "Tout le voyage—du début à la fin—est conçu par notre IA agentique.",
+    heroHighlight:
+      "Choisissez simplement une destination de rêve, définissez vos dates, budget et passions, et nous nous occupons du reste !",
+    marketTag:
+      "Découvrez une nouvelle façon de planifier vos voyages : hôtels, climat, tout est couvert !",
+    formTitle: "Créez Votre Voyage de Rêve",
+    destination: "Destination",
+    days: "Nombre de Jours",
+    from: "De",
+    to: "À",
+    budget: "Budget (en devise du lieu)",
+    interests: "Centres d'intérêt",
+    interestsPlaceholder: "ex. Aventure, Street food, Culture",
+    submit: "Planifier !",
+  },
+  de: {
+    heroTitle: "Plane deine Abenteuer mühelos mit Yatra AI!",
+    heroSubtitle:
+      "Die gesamte Reise—von Anfang bis Ende—wird von unserer Agenten-KI gestaltet.",
+    heroHighlight:
+      "Wähle einfach ein Traumziel, lege Daten, Budget und Interessen fest, und wir erledigen den Rest!",
+    marketTag:
+      "Erlebe Reiseplanung neu gedacht: von Hotels bis Klima – alles abgedeckt!",
+    formTitle: "Gestalte Deine Traumreise",
+    destination: "Reiseziel",
+    days: "Anzahl der Tage",
+    from: "Von",
+    to: "Bis",
+    budget: "Budget (in Zielwährung eingeben)",
+    interests: "Interessen",
+    interestsPlaceholder: "z. B. Abenteuer, Street Food, Kultur",
+    submit: "Planen!",
+  },
+  ja: {
+    heroTitle: "Yatra AIで手軽に冒険を計画しましょう！",
+    heroSubtitle: "旅の始まりから終わりまで、すべてを私たちのAIが作成します。",
+    heroHighlight:
+      "夢の目的地を選び、日程、予算、興味を設定すれば、あとはお任せください！",
+    marketTag:
+      "旅行計画の新体験を—ホテルから気候まで、すべてカバー！",
+    formTitle: "夢の旅を作ろう",
+    destination: "目的地",
+    days: "日数",
+    from: "から",
+    to: "まで",
+    budget: "予算（目的地通貨で入力）",
+    interests: "興味",
+    interestsPlaceholder: "例: 冒険、屋台料理、文化",
+    submit: "計画する！",
+  },
+  ar: {
+    heroTitle: "خطط لمغامراتك بسهولة مع Yatra AI!",
+    heroSubtitle:
+      "الرحلة بأكملها - من البداية إلى النهاية - يصممها ذكاءنا الاصطناعي.",
+    heroHighlight:
+      "اختر وجهة أحلامك، وحدد التواريخ، الميزانية، والاهتمامات، ودعنا نتولى الباقي!",
+    marketTag:
+      "جرّب إعادة ابتكار تخطيط السفر: من الفنادق إلى المناخ، نحن نغطي كل شيء!",
+    formTitle: "اصنع رحلتك الحلم",
+    destination: "الوجهة",
+    days: "عدد الأيام",
+    from: "من",
+    to: "إلى",
+    budget: "الميزانية (اكتب المبلغ بعملة الوجهة)",
+    interests: "الاهتمامات",
+    interestsPlaceholder: "مثل: المغامرة، طعام الشارع، الثقافة",
+    submit: "خطط!",
+  },
+  ta: {
+    heroTitle: "Yatra AI உடன் உங்கள் சாகசங்களை எளிதாக திட்டமிடுங்கள்!",
+    heroSubtitle:
+      "முழு பயணமும்—தொடக்கம் முதல் முடிவு வரை—எங்கள் AI வடிவமைக்கிறது.",
+    heroHighlight:
+      "ஒரு கனவு இலக்கைத் தேர்ந்தெடுத்து, தேதிகள், பட்ஜெட் மற்றும் விருப்பங்களை அமைத்தால், மீதியை நாங்கள் கவனிக்கிறோம்!",
+    marketTag:
+      "பயணத் திட்டமிடலின் புதிய அனுபவம்—ஹோட்டல்களிலிருந்து காலநிலைய்வரை அனைத்தும் உள்ளடக்கம்!",
+    formTitle: "உங்கள் கனவு பயணத்தை உருவாக்குங்கள்",
+    destination: "இலக்கு",
+    days: "நாட்களின் எண்ணிக்கை",
+    from: "இருந்து",
+    to: "வரை",
+    budget: "பட்ஜெட் (இலக்கு நாணயத்தில் தொகை எழுதவும்)",
+    interests: "விருப்பங்கள்",
+    interestsPlaceholder: "உதா: சாகசம், தெரு உணவு, கலாசாரம்",
+    submit: "திட்டமிடு!",
+  },
+  mr: {
+    heroTitle: "Yatra AI सह आपली साहसे सहजपणे नियोजित करा!",
+    heroSubtitle:
+      "संपूर्ण प्रवास—सुरुवातीपासून शेवटपर्यंत—आमच्या AI ने तयार केला आहे.",
+    heroHighlight:
+      "फक्त गंतव्यस्थान निवडा, तारखा, बजेट आणि आवडी सेट करा, आणि बाकी आम्ही पाहू!",
+    marketTag:
+      "प्रवास नियोजनाचा नवीन अनुभव—हॉटेल्सपासून हवामानापर्यंत सर्व काही समाविष्ट!",
+    formTitle: "आपला स्वप्नातील प्रवास तयार करा",
+    destination: "गंतव्य",
+    days: "दिवसांची संख्या",
+    from: "पासून",
+    to: "पर्यंत",
+    budget: "बजेट (गंतव्यस्थानाच्या चलनात रक्कम लिहा)",
+    interests: "आवडी",
+    interestsPlaceholder: "उदा: साहस, स्ट्रीट फूड, संस्कृती",
+    submit: "योजना करा!",
+  },
+};
+const slideshowImages = [
+  {
+    src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    caption: "Maldives – Turquoise waters & coral beauty",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1576569087718-8e411c037253?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Tokyo – Neon nights & vibrant culture",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1593186344142-ef775a6e596f?q=80&w=2076&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Swiss Alps – Snowy peaks & adventures",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1518639192441-8fce0a366e2e?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Rio, Brazil – Carnival, coastlines, & Christ the Redeemer!",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1580502304784-8985b7eb7260?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Santorini – Whitewashed cliffs & blue domes",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1641847444513-47f7834bfca3?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "New York – The city that never sleeps",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1524396309943-e03f5249f002?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Paris – Eiffel Tower & timeless romance",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1681407979872-0a4cbde28391?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "London – Iconic Big Ben & Thames views",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Dubai – Futuristic skyline & desert adventures",
+  },
+  {
+    src: "https://plus.unsplash.com/premium_photo-1697729438401-fcb4ff66d9a8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Kerala, India – Backwaters & lush greenery",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1667099639128-4b10f464f4a2?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0",
+    caption: "Jaipur, India – Palaces, forts & pink city charm",
+  },
+];
+
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 600,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2500,
+    arrows: true,
+    beforeChange: () => setCaptionFade(true),
+    afterChange: (idx) => {
+      setCurrentSlide(idx);
+      setCaptionFade(false);
+    },
+  };

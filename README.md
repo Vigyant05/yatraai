@@ -14,7 +14,7 @@ Yatra AI is a comprehensive, AI-driven travel planning application designed to g
 ![Travel History](https://github.com/user-attachments/assets/3ce4fcf9-00af-4d93-bd9e-7963b4198e86)
 *Figure 3: Secure Travel History and Itinerary Management*
 
-![Weather Insights](https://github.com/user-attachments/assets/7cb55cad-fc4f-4d86-9f97-d851e158ce61g)
+![Weather Insights](https://github.com/user-attachments/assets/7cb55cad-fc4f-4d86-9f97-d851e158ce61)
 *Figure 4: Integrated Weather Forecast and Insights*
 ---
 

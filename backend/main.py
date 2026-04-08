@@ -3,7 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import requests, os, json, logging, re
 from supabase import create_client, Client
-import ollama
+from google import genai
+from google.genai.types import HttpOptions, GenerateContentConfig
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
@@ -16,8 +17,14 @@ MAPS_API_KEY = os.getenv("MAPS_API_KEY")
 WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "gemma2:2b")
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+GCP_PROJECT_ID = os.getenv("GCP_PROJECT_ID")
+GCP_LOCATION = os.getenv("GCP_LOCATION", "us-central1")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-pro")
+
+# Set environment variables required by the google-genai SDK for Vertex AI
+os.environ["GOOGLE_CLOUD_PROJECT"] = GCP_PROJECT_ID or ""
+os.environ["GOOGLE_CLOUD_LOCATION"] = GCP_LOCATION
+os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
 
 app = FastAPI(title="Yatra AI Backend")
 
@@ -35,7 +42,7 @@ app.add_middleware(
 # ---------------------
 # Global model variables
 # ---------------------
-ollama_client = None
+genai_client = None
 model_available = False
 model_name_global = None
 
@@ -49,13 +56,13 @@ def initialize_supabase():
     try:
         if SUPABASE_URL and SUPABASE_SERVICE_KEY:
             supabase = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
-            logger.info("✅ Supabase client initialized successfully")
+            logger.info(" Supabase client initialized successfully")
             return True
         else:
-            logger.error("❌ Supabase credentials missing")
+            logger.error(" Supabase credentials missing")
             return False
     except Exception as e:
-        logger.error(f"❌ Failed to initialize Supabase: {e}")
+        logger.error(f" Failed to initialize Supabase: {e}")
         return False
 
 # ---------------------
@@ -132,81 +139,53 @@ def fetch_weather(destination: str, days: int = 7) -> dict:
         return {"error": str(e)}
 
 # ---------------------
-# Initialize Ollama Model
+# Initialize Vertex AI (Gemini) Model
 # ---------------------
 def initialize_model():
-    global ollama_client, model_available, model_name_global
+    global genai_client, model_available, model_name_global
     try:
-        # Initialize Ollama client
-        ollama_client = ollama.Client(host=OLLAMA_HOST)
-        
-        # Check if Ollama server is running
-        try:
-            models_response = ollama_client.list()
-            available_models = [model['name'] for model in models_response.get('models', [])]
-            logger.info(f"Available Ollama models: {available_models}")
-            
-            # Use only gemma2:2b model
-            target_model = "gemma2:2b"
-
-            # Use only gemma:7b model
-            # target_model = "gemma:7b"
-            
-            if target_model in available_models:
-                try:
-                    model_name_global = target_model
-                    
-                    # Test the model with a simple prompt
-                    test_response = ollama_client.chat(
-                        model=target_model,
-                        messages=[
-                            {'role': 'user', 'content': 'Hello! Can you respond with just "OK"?'}
-                        ],
-                        options={'temperature': 0.1, 'num_predict': 5}
-                    )
-                    
-                    if test_response and 'message' in test_response:
-                        model_available = True
-                        logger.info(f"✅ Ollama model '{target_model}' loaded and tested successfully!")
-                        return True
-                        
-                except Exception as test_error:
-                    logger.error(f"Failed to test model {target_model}: {test_error}")
-                    return False
-            
-            # If model not found, try to pull it
-            logger.info(f"Model {target_model} not found. Attempting to pull it...")
-            try:
-                ollama_client.pull(target_model)
-                model_name_global = target_model
-                model_available = True
-                logger.info(f"✅ Successfully pulled and loaded {target_model}")
-                return True
-            except Exception as pull_error:
-                logger.error(f"Failed to pull model {target_model}: {pull_error}")
-                return False
-                
-        except Exception as connection_error:
-            logger.error(f"Cannot connect to Ollama server at {OLLAMA_HOST}: {connection_error}")
-            logger.error("Make sure Ollama is running with: ollama serve")
+        if not GCP_PROJECT_ID:
+            logger.error(" GCP_PROJECT_ID not set in .env file")
             return False
-            
-        logger.error("❌ No suitable Ollama models available")
-        return False
-        
+
+        # Initialize the Google GenAI client (auto-configured for Vertex AI via env vars)
+        genai_client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+        target_model = GEMINI_MODEL
+        model_name_global = target_model
+
+        # Test the model with a simple prompt
+        try:
+            test_response = genai_client.models.generate_content(
+                model=target_model,
+                contents="Test message",
+                config=GenerateContentConfig(
+                    max_output_tokens=5,
+                ),
+            )
+
+            # If it didn't throw an exception, it successfully connected to Vertex AI
+            model_available = True
+            logger.info(f" Vertex AI Gemini model '{target_model}' is available and connected successfully!")
+            return True
+
+        except Exception as test_error:
+            logger.error(f" Failed to test Gemini model '{target_model}': {test_error}")
+            return False
+
     except Exception as e:
-        logger.error(f"❌ Failed to initialize Ollama: {e}")
+        logger.error(f" Failed to initialize Vertex AI: {e}")
         return False
 
 # ---------------------
-# Gemma itinerary generation
+# Gemini itinerary generation
 # ---------------------
 def generate_itinerary(req: PlanRequest, pois: list, forecast: dict) -> dict:
-    global ollama_client, model_available, model_name_global
+    global genai_client, model_available, model_name_global
     
-    if not model_available or not ollama_client:
+    if not model_available or not genai_client:
         return {
-            "itinerary": {"error": "Ollama model not available"},
+            "itinerary": {"error": "Gemini model not available"},
             "ai_message": "Sorry, the AI model is not available. Please try again later."
         }
 
@@ -324,7 +303,7 @@ Required JSON structure:
         system_prompt += f"""
     ]
   }},
-  "ai_message": Give me a properly detailed itinerary description, like i am explaining an entire package to a customer.It should be a comprehensive travel guide. All content should be in {req.language}
+  "ai_message": "Write a personalized, concise greeting and a brief overview of the trip. Provide a little detail about the destination and itinerary highlights, but keep it brief and not overly detailed. All content should be in {req.language}"
 }}
 """
 
@@ -343,36 +322,33 @@ CRITICAL Requirements:
 - All content in {req.language}
 - ONLY JSON response, no other text"""
 
-        # Use Ollama chat API
+        # Use Google GenAI (Vertex AI Gemini) API
         try:
-            response = ollama_client.chat(
+            response = genai_client.models.generate_content(
                 model=model_name_global,
-                messages=[
-                    {'role': 'system', 'content': system_prompt},
-                    {'role': 'user', 'content': user_content}
-                ],
-                options={
-                    'temperature': 0.3,  # Lower temperature for more consistent JSON
-                    'num_predict': 3000,  # Increased tokens for detailed content
-                    'top_p': 0.8,
-                    'repeat_penalty': 1.1
-                }
+                contents=user_content,
+                config=GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=0.3,
+                    max_output_tokens=8192,
+                    top_p=0.8,
+                ),
             )
             
-            if response and 'message' in response and 'content' in response['message']:
-                response_text = response['message']['content'].strip()
-                logger.info(f"Raw Ollama response: {response_text[:500]}...")
+            if response and response.text:
+                response_text = response.text.strip()
+                logger.info(f"Raw Gemini response: {response_text[:500]}...")
             else:
-                logger.error(f"Invalid Ollama response format: {response}")
+                logger.error(f"Invalid Gemini response: {response}")
                 return {
                     "itinerary": {"error": "Invalid response from AI model"},
                     "ai_message": "Sorry, received an invalid response from the AI model."
                 }
                 
-        except Exception as ollama_error:
-            logger.error(f"Ollama generation failed: {ollama_error}")
+        except Exception as gemini_error:
+            logger.error(f"Gemini generation failed: {gemini_error}")
             return {
-                "itinerary": {"error": f"AI generation failed: {str(ollama_error)}"},
+                "itinerary": {"error": f"AI generation failed: {str(gemini_error)}"},
                 "ai_message": "Sorry, there was an error generating your itinerary. Please try again."
             }
 
@@ -462,7 +438,7 @@ CRITICAL Requirements:
         }
         
     except Exception as e:
-        logger.error(f"Error generating itinerary with Gemma: {e}")
+        logger.error(f"Error generating itinerary with Gemini: {e}")
         return {
             "itinerary": {"error": f"AI generation failed: {str(e)}"},
             "ai_message": "Sorry, there was an error generating your itinerary. Please try again."
@@ -507,29 +483,29 @@ def save_itinerary_to_supabase(req: PlanRequest, complete_result: dict):
 # ---------------------
 @app.on_event("startup")
 async def startup_event():
-    logger.info("🚀 Starting Yatra AI Backend...")
+    logger.info(" Starting Yatra AI Backend...")
     
     # Initialize Supabase
-    logger.info("🔧 Initializing Supabase client...")
+    logger.info(" Initializing Supabase client...")
     supabase_success = initialize_supabase()
     
-    # Initialize Ollama model
-    logger.info("🔧 Initializing Ollama model...")
+    # Initialize Vertex AI Gemini model
+    logger.info(" Initializing Vertex AI Gemini model...")
     model_success = initialize_model()
     if model_success:
-        logger.info(f"✅ Ollama model '{model_name_global}' loaded successfully!")
+        logger.info(f" Gemini model '{model_name_global}' loaded successfully!")
     else:
-        logger.error("❌ Failed to initialize Ollama model. API will run with limited functionality.")
+        logger.error(" Failed to initialize Gemini model. API will run with limited functionality.")
     
     # Test Supabase connection
     if supabase_success and supabase:
         try:
             result = supabase.table("travel_history").select("id").limit(1).execute()
-            logger.info("✅ Supabase connection successful!")
+            logger.info(" Supabase connection successful!")
         except Exception as e:
-            logger.error(f"❌ Supabase connection failed: {e}")
+            logger.error(f" Supabase connection failed: {e}")
     else:
-        logger.error("❌ Supabase not initialized, database features disabled")
+        logger.error(" Supabase not initialized, database features disabled")
 
 # ---------------------
 # Endpoint: Plan Trip
@@ -543,7 +519,7 @@ def plan_trip(req: PlanRequest):
         pois = fetch_pois(req.destination, req.interests)
         forecast = fetch_weather(req.destination, req.days)
         
-        # Generate itinerary with Gemma
+        # Generate itinerary with Gemini
         result = generate_itinerary(req, pois, forecast)
 
         # Save to Supabase if user is logged in
@@ -612,12 +588,14 @@ def health_check():
         "status": "healthy",
         "model": model_name_global or "none",
         "model_loaded": model_available,
-        "ollama_host": OLLAMA_HOST,
+        "provider": "Google Cloud Vertex AI (Gemini)",
+        "gcp_project": GCP_PROJECT_ID,
+        "gcp_location": GCP_LOCATION,
         "supabase_connected": supabase is not None,
         "apis_configured": {
             "maps": bool(MAPS_API_KEY),
             "weather": bool(WEATHER_API_KEY),
-            "ollama": model_available,
+            "vertex_ai": model_available,
             "supabase": supabase is not None
         }
     }

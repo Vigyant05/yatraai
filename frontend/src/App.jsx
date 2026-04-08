@@ -505,25 +505,25 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
       const itineraryData = res.data.itinerary || null;
       const docId = res.data.doc_id || null;
 
-      console.log('🔥 Backend Response:', res.data); // Debug log
+      console.log(' Backend Response:', res.data); // Debug log
 
       setAiMessage(aiResponse);
       setItinerary(itineraryData);
 
       // Show success message if plan was saved to user's history by backend
       if (docId && user) {
-        console.log(`✅ Travel plan automatically saved to your history with ID: ${docId}`);
+        console.log(` Travel plan automatically saved to your history with ID: ${docId}`);
       }
     } catch (err) {
-      console.error('❌ Backend Error:', err.response?.data || err.message);
+      console.error(' Backend Error:', err.response?.data || err.message);
 
       // Handle backend error responses
       if (err.response?.data?.detail) {
         setError(`Backend Error: ${err.response.data.detail}`);
       } else if (err.response?.status === 503) {
-        setError("🔧 Backend services are starting up. Please try again in a moment.");
+        setError(" Backend services are starting up. Please try again in a moment.");
       } else if (err.response?.status === 500) {
-        setError("🤖 AI model is processing. This may take a moment for the first request.");
+        setError(" AI model is processing. This may take a moment for the first request.");
       } else {
         setError(`Connection Error: ${err.message}`);
       }
@@ -601,8 +601,8 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
             onClick={toggleTheme}
             className={`theme-toggle-wrapper ${darkMode ? "active" : ""}`}
           >
-            <span className="icon sun">☀</span>
-            <span className="icon moon">🌙</span>
+            <span className="icon sun"></span>
+            <span className="icon moon"></span>
             <span className="knob" />
           </button>
           {/* Login Button - only show if not logged in */}
@@ -734,7 +734,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
           {/* Submit */}
           <div className="plan-btn-block">
             <button className="modern-cta-btn" type="submit" disabled={loading}>
-              ✈️ {loading ? "Planning..." : t.submit}
+               {loading ? "Planning..." : t.submit}
             </button>
           </div>
         </form>
@@ -749,7 +749,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
               style={{ minWidth: 220, padding: "1em 2.8em", fontSize: "1.13em" }}
               onClick={handleDownloadPDF}
             >
-              📄 Download PDF
+               Download PDF
             </button>
           </div>
           <div
@@ -784,7 +784,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                   fontSize: "1.5em",
                   textShadow: "0 0 10px rgba(67, 206, 162, 0.3)"
                 }}>
-                  ✈️ {itinerary.destination || form.destination} Trip Summary
+                   {itinerary.destination || form.destination} Trip Summary
                 </h2>
                 <div style={{
                   display: "grid",
@@ -793,11 +793,11 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                   marginBottom: "1em"
                 }}>
                   <div>
-                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}>📅</div>
+                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}></div>
                     <div><strong>{itinerary.days || form.days} Days</strong></div>
                   </div>
                   <div>
-                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}>💰</div>
+                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}></div>
                     <div><strong>{itinerary.currency || '$'}{itinerary.total_budget || form.budget} Total</strong></div>
                     {itinerary.per_day_budget && (
                       <div style={{ fontSize: "0.9em", opacity: 0.8 }}>
@@ -806,7 +806,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                     )}
                   </div>
                   <div>
-                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}>🎯</div>
+                    <div style={{ fontSize: "1.2em", marginBottom: "0.3em" }}></div>
                     <div><strong>Personalized</strong></div>
                     <div style={{ fontSize: "0.9em", opacity: 0.8 }}>AI Generated</div>
                   </div>
@@ -841,7 +841,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
             {itinerary?.hotels && itinerary.hotels.length > 0 && (
               <div style={{ ...sectionStyle, background: "rgba(255, 255, 255, 0.08)" }}>
                 <h3 style={{ marginBottom: "1em", color: "var(--accent)", display: "flex", alignItems: "center" }}>
-                  <span style={{ fontSize: "1.4em", marginRight: "0.5em" }}>🏨</span>
+                  <span style={{ fontSize: "1.4em", marginRight: "0.5em" }}></span>
                   Recommended Hotels
                 </h3>
                 <div style={{ display: "grid", gap: "1em" }}>
@@ -870,7 +870,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                             fontSize: "0.9em"
                           }}
                         >
-                          🔗 View Hotel Details
+                           View Hotel Details
                         </a>
                       )}
                     </div>
@@ -883,7 +883,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
             {itinerary?.cities && itinerary.cities.length > 0 && (
               <div style={{ ...sectionStyle, background: "rgba(255, 255, 255, 0.08)" }}>
                 <h3 style={{ marginBottom: "1em", color: "var(--accent)", display: "flex", alignItems: "center" }}>
-                  <span style={{ fontSize: "1.4em", marginRight: "0.5em" }}>📅</span>
+                  <span style={{ fontSize: "1.4em", marginRight: "0.5em" }}></span>
                   Daily Itinerary
                 </h3>
                 {itinerary.cities.map((day, idx) => (
@@ -908,7 +908,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                     {/* Activities */}
                     {day.activities && day.activities.length > 0 && (
                       <div style={{ marginBottom: "1.5em" }}>
-                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}>🎯 Activities</h4>
+                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}> Activities</h4>
                         <div style={{ display: "grid", gap: "1em" }}>
                           {day.activities.map((act, i) => (
                             <div key={i} style={{
@@ -940,7 +940,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                                     fontSize: "0.9em"
                                   }}
                                 >
-                                  📍 View on Map
+                                   View on Map
                                 </a>
                               )}
                             </div>
@@ -952,7 +952,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                     {/* Restaurants (new format) */}
                     {day.restaurants && day.restaurants.length > 0 && (
                       <div style={{ marginBottom: "1.5em" }}>
-                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}>🍽️ Recommended Restaurants</h4>
+                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}> Recommended Restaurants</h4>
                         <div style={{ display: "grid", gap: "1em" }}>
                           {day.restaurants.map((restaurant, i) => (
                             <div key={i} style={{
@@ -984,7 +984,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                                     fontSize: "0.9em"
                                   }}
                                 >
-                                  🔗 View on Google
+                                   View on Google
                                 </a>
                               )}
                             </div>
@@ -996,7 +996,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
                     {/* Meals (fallback for old format) */}
                     {day.meals && day.meals.length > 0 && !day.restaurants && (
                       <div style={{ marginBottom: "1.5em" }}>
-                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}>🍽️ Recommended Meals</h4>
+                        <h4 style={{ color: "var(--accent)", marginBottom: "0.8em" }}> Recommended Meals</h4>
                         <div style={{ paddingLeft: "1em" }}>
                           {day.meals.map((meal, i) => (
                             <div key={i} style={{ marginBottom: "0.5em", lineHeight: "1.5" }}>
@@ -1016,7 +1016,7 @@ const TravelPlanner = ({ user, userProfile, saveTravelPlan, onShowAuth, session 
             {/* 4. Weather Insights */}
             {itinerary?.weather?.forecast && itinerary.weather.forecast.length > 0 && (
               <div style={sectionStyle}>
-                <h3 style={{ marginBottom: "0.7em" }}>🌦 Weather Insights</h3>
+                <h3 style={{ marginBottom: "0.7em" }}> Weather Insights</h3>
                 <ul style={{ paddingLeft: "1.2em" }}>
                   {itinerary.weather.forecast.map((day, idx) => (
                     <li key={idx} style={{ marginBottom: "0.5em" }}>

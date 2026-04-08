@@ -198,8 +198,3 @@ yatraai/
 ![Weather Insights](https://github.com/user-attachments/assets/7cb55cad-fc4f-4d86-9f97-d851e158ce61)
 *Figure 4: Integrated Weather Forecast and Insights*
 
----
-
-## Contributing
-
-Contributions, issues, and feature requests are highly welcomed. Please feel free to check the issues page or submit a Pull Request to improve the platform.

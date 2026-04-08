@@ -2,21 +2,6 @@
 
 Yatra AI is a comprehensive, AI-driven travel planning application designed to generate personalized and highly detailed travel itineraries. By leveraging Google Cloud Vertex AI (Gemini 2.5) alongside real-time data from Google Maps and Google Weather APIs, Yatra AI creates customized travel plans that include structured daily activities, hotel recommendations, dining options, and up-to-date weather forecasts, precisely aligned with user preferences and budget.
 
-## Project Screenshots
-
-<!-- Add your screenshots here -->
-![Dashboard / Travel Form](https://github.com/user-attachments/assets/58f2adc7-f1fa-47f3-9cf7-5d0c41c49013)
-*Figure 1: Main Dashboard and Travel Input Form*
-
-![Generated Itinerary](https://github.com/user-attachments/assets/c11b37d5-f6e7-47eb-9d90-5126aa3e4ac7)
-*Figure 2: AI-Generated Personalized Itinerary*
-
-![Travel History](https://github.com/user-attachments/assets/3ce4fcf9-00af-4d93-bd9e-7963b4198e86)
-*Figure 3: Secure Travel History and Itinerary Management*
-
-![Weather Insights](https://github.com/user-attachments/assets/7cb55cad-fc4f-4d86-9f97-d851e158ce61)
-*Figure 4: Integrated Weather Forecast and Insights*
----
 
 ## Key Features
 
@@ -190,6 +175,30 @@ yatraai/
 │   └── public/             # Served static assets
 └── README.md               # Primary project documentation
 ```
+
+---
+
+## Project Screenshots
+
+![Dashboard / Travel Form](https://github.com/user-attachments/assets/58f2adc7-f1fa-47f3-9cf7-5d0c41c49013)
+*Figure 1: Main Dashboard and Travel Input Form*
+
+<br>
+
+![Generated Itinerary](https://github.com/user-attachments/assets/c11b37d5-f6e7-47eb-9d90-5126aa3e4ac7)
+*Figure 2: AI-Generated Personalized Itinerary*
+
+<br>
+
+![Travel History](https://github.com/user-attachments/assets/3ce4fcf9-00af-4d93-bd9e-7963b4198e86)
+*Figure 3: Secure Travel History and Itinerary Management*
+
+<br>
+
+![Weather Insights](https://github.com/user-attachments/assets/7cb55cad-fc4f-4d86-9f97-d851e158ce61)
+*Figure 4: Integrated Weather Forecast and Insights*
+
+---
 
 ## Contributing
 
